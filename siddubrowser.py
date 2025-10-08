@@ -13,11 +13,9 @@ class ModernBrowser(QMainWindow):
         self.setWindowTitle("Siddu Browser 🌐")
         self.resize(1200, 800)
 
-        # --- Web Engine ---
         self.browser = QWebEngineView()
         self.browser.setUrl(QUrl("https://www.google.com"))
 
-        # --- Navigation Buttons ---
         self.back_button = QPushButton("⮜")
         self.forward_button = QPushButton("⮞")
         self.reload_button = QPushButton("⟳")
@@ -28,7 +26,6 @@ class ModernBrowser(QMainWindow):
         self.reload_button.clicked.connect(self.browser.reload)
         self.search_button.clicked.connect(self.search)
 
-        # --- Search Bar & Engine ---
         self.engine_box = QComboBox()
         self.engine_box.addItems(["Google", "DuckDuckGo", "Bing"])
 
@@ -36,14 +33,12 @@ class ModernBrowser(QMainWindow):
         self.search_bar.setPlaceholderText("Search or enter URL...")
         self.search_bar.returnPressed.connect(self.search)
 
-        # --- Logo ---
         logo_label = QLabel()
-        pixmap = QPixmap("siddu_logo_icon.png")  # Make sure this path is correct
-        pixmap = pixmap.scaledToHeight(50)       # Adjust height
+        pixmap = QPixmap("siddu_logo_icon.png") 
+        pixmap = pixmap.scaledToHeight(50)     
         logo_label.setPixmap(pixmap)
         logo_label.setFixedHeight(50)
 
-        # --- Layout for top bar ---
         top_bar = QHBoxLayout()
         top_bar.addWidget(logo_label)
         top_bar.addWidget(self.back_button)
@@ -55,7 +50,6 @@ class ModernBrowser(QMainWindow):
         top_bar.setSpacing(10)
         top_bar.setContentsMargins(10,10,10,10)
 
-        # --- Main Layout ---
         layout = QVBoxLayout()
         layout.addLayout(top_bar)
         layout.addWidget(self.browser)
@@ -64,7 +58,6 @@ class ModernBrowser(QMainWindow):
         container.setLayout(layout)
         self.setCentralWidget(container)
 
-        # --- Modern QSS Styling ---
         self.setStyleSheet("""
             QMainWindow {
                 background-color: #f8f9fa;
@@ -95,7 +88,6 @@ class ModernBrowser(QMainWindow):
             }
         """)
 
-    # --- Search Function ---
     def search(self):
         query = self.search_bar.text().strip()
         engine = self.engine_box.currentText()
@@ -114,7 +106,6 @@ class ModernBrowser(QMainWindow):
 
         self.browser.setUrl(url)
 
-# --- Run the Browser ---
 app = QApplication(sys.argv)
 window = ModernBrowser()
 window.show()
